@@ -1,0 +1,35 @@
+name: Build Sekai Neon Fury APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK platform
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sekai-landscape-${{ github.run_number }}
+          name: Neon Fury Sekai APK — build ${{ github.run_number }}
+          body: |
+            APK Android em paisagem e tela imersiva para abrir Neon Fury: Ruas de Ouro no Sekai.
+            Requer internet e disponibilidade do site Sekai. Compilado em CI; não testado em aparelho físico.
+          files: app/build/outputs/apk/debug/app-debug.apk
