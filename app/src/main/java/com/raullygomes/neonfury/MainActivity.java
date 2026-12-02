@@ -13,7 +13,7 @@ import android.webkit.WebResourceRequest;
 
 public class MainActivity extends Activity {
     private WebView webView;
-    private static final String GAME_URL = "https://share.loopit.me/game/01a23419-2564-71c5-9c9d-756af08113a5?l_data=%7B%22said%22%3A%22sa_3AQTkqtS%22%2C%22ssuid%22%3A%22ss_djAX5Jxk%22%2C%22sharer%22%3A%22a0bb1309-b4ea-4d98-9e48-6bad91966153%22%2C%22share_id%22%3A%2201a23419-2564-71c5-9c9d-756af08113a5%22%7D";
+    private static final String GAME_URL = "https://share.loopit.me/game/01a23419-2564-71c5-9c9d-756af08113a5?l_data=%7B%22said%22%3A%22sa_wuHKzSv4%22%2C%22ssuid%22%3A%22ss_JDydfQHm%22%2C%22sharer%22%3A%22a0bb1309-b4ea-4d98-9e48-6bad91966153%22%2C%22share_id%22%3A%2201a23419-2564-71c5-9c9d-756af08113a5%22%7D";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
