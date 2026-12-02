@@ -37,6 +37,18 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         webView.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return false; }
+            @Override public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                String css = "html,body{width:100%!important;height:100%!important;margin:0!important;overflow:hidden!important}" +
+                    "body>main{width:100vw!important;height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}" +
+                    "body>main>div:first-child{flex:1 1 100%!important;min-height:0!important;height:100%!important;overflow:hidden!important}" +
+                    "body>main>div:first-child>section{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;max-width:none!important}" +
+                    "body>main>div:first-child>section>div:first-child{display:none!important}" +
+                    "body>main>div:first-child>section>div:nth-child(2){width:100%!important;height:100%!important;min-height:0!important;flex:1 1 100%!important;border-radius:0!important;overflow:hidden!important}" +
+                    "body>main>div:last-child{display:none!important}";
+                String js = "(function(){var s=document.getElementById('zapia-game-fullscreen');if(!s){s=document.createElement('style');s.id='zapia-game-fullscreen';document.head.appendChild(s);}s.textContent='" + css + "';})();";
+                view.evaluateJavascript(js, null);
+            }
         });
         webView.setWebChromeClient(new WebChromeClient());
         setContentView(webView);
